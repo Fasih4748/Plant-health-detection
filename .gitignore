@@ -1,0 +1,15 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# Local uploads generated while testing the app
+static/uploads/
+
+# Large local training data should not be committed to GitHub
+dataset/

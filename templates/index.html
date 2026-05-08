@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Health Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <h1>Plant Health Detection</h1>
+    
+    <form id="prediction-form">
+        <!-- Hidden file input -->
+        <input type="file" name="file" id="file" accept="image/*" required>
+        
+        <!-- Custom button to trigger file input -->
+        <label for="file" class="file-label">Choose File</label><br><br>
+
+        <!-- Image preview -->
+        <img id="preview" style="display:none; max-width: 80%; border-radius: 10px; margin-top: 20px;">
+
+        <!-- Predict button -->
+        <button type="button" id="predict-btn">Predict</button>
+
+        <!-- Loading Spinner -->
+        <div class="spinner" id="loading-spinner"></div>
+
+        <!-- Result Section -->
+        <div id="result" style="display: none;">
+            <h2>Prediction</h2>
+            <div id="prediction-card">
+                <p id="prediction-text"></p>
+                <img id="result-image" style="max-width: 300px; margin-top: 20px; display: none;">
+            </div>
+        </div>
+    </form>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
